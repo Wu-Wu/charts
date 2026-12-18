@@ -10,7 +10,7 @@ This chart is not maintained by the upstream project and any issues with the cha
 
 ## TL;DR
 ```
-helm repo add wu-wu https://wu-wu.github.io/charts
+helm repo add wu-wu https://charts.zyxmasta.net
 helm repo update
 helm install cyberchef wu-wu/cyberchef
 ```
