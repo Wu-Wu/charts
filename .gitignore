@@ -1,0 +1,7 @@
+# chart-releaser scratch directories (created when `cr` is run locally)
+.cr-index/
+.cr-workdir/
+.cr-release-packages/
+
+# helm packaging output
+*.tgz
