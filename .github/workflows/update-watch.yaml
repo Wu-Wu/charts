@@ -1,0 +1,40 @@
+# Weekly check of the CyberChef upstream release against the chart appVersion.
+# Requires repo secret UPDATE_TOKEN: fine-grained PAT limited to this repo
+# with contents+pull-requests write, so the opened PR triggers CI. Without
+# the secret the workflow exits with a notice.
+name: Update watch
+
+on:
+  schedule:
+    - cron: '37 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    name: Check upstream app versions
+    runs-on: ubuntu-latest
+    if: github.repository == 'Wu-Wu/charts'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Check UPDATE_TOKEN is configured
+        id: tok
+        env:
+          T: ${{ secrets.UPDATE_TOKEN }}
+        run: |
+          if [ -n "$T" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::UPDATE_TOKEN secret is not configured; skipping"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run update-watch
+        if: steps.tok.outputs.ok == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.UPDATE_TOKEN }}
+        run: bash .github/scripts/update-watch.sh
