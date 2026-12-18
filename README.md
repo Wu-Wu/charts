@@ -31,7 +31,7 @@ helm repo update
 <tbody>
 <tr>
 <td markdown="span"><a href="https://github.com/Wu-Wu/charts/tree/main/charts/cyberchef">Cyberchef</a></td>
-<td markdown="span">0.0.1</td>
+<td markdown="span">0.0.2</td>
 <td markdown="span">10.22.1</td>
 <td markdown="span">The Cyber Swiss Army Knife</td>
 </tr>
