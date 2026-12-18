@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Converts Markdown to HTML
         uses: jaywcjlove/markdown-to-html-cli@v5.0.4
@@ -50,7 +50,7 @@ jobs:
 
       - name: Checkout gh-pages
         if: steps.pages.outputs.exists == 'true'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           path: ghpages
           ref: gh-pages
