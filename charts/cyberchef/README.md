@@ -149,6 +149,10 @@ helm uninstall cyberchef
 
 ## Changelog
 
+### 0.1.0
+- Update the CyberChef image to 11.7.0; upstream 11.x ships nginx-unprivileged
+  and serves port 8080, which matches the chart's default nginx configuration
+
 ### 0.0.2
 - Modernize the ingress template: `networking.k8s.io/v1` only, `pathType` defaults to `Prefix`
 - Roll out the Deployment automatically on nginx ConfigMap changes (`checksum/conf` pod annotation)
