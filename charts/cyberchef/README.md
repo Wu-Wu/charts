@@ -18,7 +18,7 @@ helm install cyberchef wu-wu/cyberchef
 ## Installing the Chart
 To install the chart with the release name `cyberchef`
 ```
-helm install cyberchef Wu-Wu/cyberchef
+helm install cyberchef wu-wu/cyberchef
 ```
 
 ## Uninstalling the Chart
@@ -135,6 +135,7 @@ helm uninstall cyberchef
 | Name                          | Description                                               | Value |
 |-------------------------------|-----------------------------------------------------------|-------|
 | `nginxConf.existingConfigmap` | Provide an existing ConfigMap for the Nginx configuration | `""`  |
+| `nginxConf.cachePath`         | Provide a cache path override (useful for other cyberchef images such as Chainguard) | `/var/cache/nginx` |
 
 ### Extra volumes parameter
 | Name           | Description                            | Value |
@@ -147,6 +148,11 @@ helm uninstall cyberchef
 | `extraContainers` | Provide extra containers for the main pod | `[]`  |
 
 ## Changelog
+
+### 0.0.2
+- Modernize the ingress template: `networking.k8s.io/v1` only, `pathType` defaults to `Prefix`
+- Roll out the Deployment automatically on nginx ConfigMap changes (`checksum/conf` pod annotation)
+- Pin the busybox image in the helm test pod
 
 ### 0.0.1
 - Initial release
