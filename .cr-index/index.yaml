@@ -1,0 +1,38 @@
+apiVersion: v1
+entries:
+  cyberchef:
+  - apiVersion: v2
+    appVersion: 10.22.1
+    created: "2026-12-18T08:49:53.300118957Z"
+    description: The Cyber Swiss Army Knife
+    digest: 0dfda816fb00cea7f87bbdc0baa8d8e618d55d6fdb99c14fd661fad817709d3d
+    icon: https://raw.githubusercontent.com/gchq/CyberChef/8c4a55b2b18cc13205e03420e1f0bd4c0545c745/src/web/static/images/cyberchef-256x256.png
+    maintainers:
+    - email: dev@zyxmasta.com
+      name: Anton Gerasimov
+    name: cyberchef
+    sources:
+    - https://github.com/Wu-Wu/charts
+    - https://github.com/gchq/CyberChef
+    type: application
+    urls:
+    - https://github.com/Wu-Wu/charts/releases/download/cyberchef-0.0.2/cyberchef-0.0.2.tgz
+    version: 0.0.2
+  - apiVersion: v2
+    appVersion: 10.22.1
+    created: "2026-12-18T13:58:05.169412+05:00"
+    description: The Cyber Swiss Army Knife
+    digest: d9f1af7e69237a9d1a9ce64babc116ae10bab1123383834bab961e7627416450
+    icon: https://raw.githubusercontent.com/gchq/CyberChef/8c4a55b2b18cc13205e03420e1f0bd4c0545c745/src/web/static/images/cyberchef-256x256.png
+    maintainers:
+    - email: dev@zyxmasta.com
+      name: Anton Gerasimov
+    name: cyberchef
+    sources:
+    - https://github.com/Wu-Wu/charts
+    - https://github.com/gchq/CyberChef
+    type: application
+    urls:
+    - https://github.com/Wu-Wu/charts/releases/download/cyberchef-0.0.1/cyberchef-0.0.1.tgz
+    version: 0.0.1
+generated: "2026-12-18T13:58:05.246935+05:00"
