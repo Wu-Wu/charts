@@ -1,0 +1,25 @@
+name: Chart request
+description: Propose a new chart or a new capability in an existing chart
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - New chart
+        - New capability in an existing chart
+    validations:
+      required: true
+  - type: input
+    id: upstream
+    attributes:
+      label: Upstream project
+      description: For new charts, a link to the upstream project and its official container image.
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: What the chart or capability should do and how it should be configurable.
+    validations:
+      required: true
