@@ -1,0 +1,4 @@
+charts-repo: https://wu-wu.github.io/charts
+pages-branch: gh-pages
+skip-existing: true
+generate-release-notes: true

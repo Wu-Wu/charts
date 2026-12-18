@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: cyberchef-nginx-conf
+  name: {{ include "cyberchef.fullname" . }}-nginx-conf
 data:
   nginx.conf: |
     worker_processes  auto;

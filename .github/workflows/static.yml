@@ -1,40 +1,35 @@
-# Simple workflow for deploying static content to GitHub Pages
+# Renders README.md to index.html and commits it to the gh-pages branch,
+# which also hosts the helm repository index published by release.yaml.
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
+    paths:
+      - README.md
+      - .github/workflows/static.yml
+  workflow_run:
+    workflows: ["Release Helm Charts"]
+    types: [completed]
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
-  group: "pages"
+  group: gh-pages
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  site:
+    name: Publish site to gh-pages
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/checkout@v6
+
       - name: Converts Markdown to HTML
-        uses: jaywcjlove/markdown-to-html-cli@main
+        uses: jaywcjlove/markdown-to-html-cli@v5.0.4
         with:
           source: README.md
           output: index.html
@@ -42,10 +37,36 @@ jobs:
           markdown-style-theme: 'light'
           dark-mode: false
           title: "Wu-Wu's Library for Kubernetes"
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+
+      - name: Check gh-pages branch
+        id: pages
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::gh-pages branch does not exist yet; run the release workflow first"
+          fi
+
+      - name: Checkout gh-pages
+        if: steps.pages.outputs.exists == 'true'
+        uses: actions/checkout@v6
         with:
-          path: '.'
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          path: ghpages
+          ref: gh-pages
+
+      - name: Commit and push index.html
+        if: steps.pages.outputs.exists == 'true'
+        run: |
+          cd ghpages
+          cp ../index.html index.html
+          if git diff --quiet -- index.html; then
+            echo "index.html unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "site: update index.html"
+          git -c pull.rebase=true pull --quiet
+          git push
